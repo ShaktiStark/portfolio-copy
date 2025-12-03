@@ -1,0 +1,152 @@
+/* =========================================
+   NAVBAR CONTAINER – CENTER & GLASS
+========================================= */
+.pnw-container {
+  position: fixed;
+  top: 20px;
+  left: 25%;
+  transform: translateX(-50%);
+  z-index: 1000;
+}
+
+/* Wrapper */
+.pnw-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================
+   OUTER DARK LIQUID GLASS BAR
+========================================= */
+.pnw-inner {
+  --nav-h: 40px;
+
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 16px 26px;
+  border-radius: 30px;
+
+  /* 🌑 Darker liquid glass */
+  background: rgba(184, 180, 180, 0.247);
+  backdrop-filter: blur(20px) saturate(250%);
+  -webkit-backdrop-filter: blur(20px) saturate(250%);
+
+  border: 1px solid rgba(211, 198, 198, 0.15);
+
+  
+}
+
+/* =========================================
+   NAV LIST (NO INNER PILLS)
+========================================= */
+.pnw-list {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* =========================================
+   TEXT-ONLY NAV ITEMS
+========================================= */
+.pnw-pill {
+  background: transparent !important;    /* no inner pill */
+  border: none !important;               /* remove borders */
+  box-shadow: none !important;           /* remove shadows */
+
+  padding: 0;
+  height: auto;
+
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+
+  position: relative;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover effect */
+.pnw-pill:hover {
+  opacity: 0.45;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   REMOVE ACTIVE DOT COMPLETELY
+========================================= */
+.pnw-pill.is-active::after {
+  display: none !important;
+}
+
+/* =========================================
+   CTA BUTTON (optional)
+========================================= */
+.pnw-cta {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,#8b4ef6,#5a1ad9);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 25px rgba(90,20,150,0.28);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.pnw-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 45px rgba(90,20,150,0.38);
+}
+
+.pnw-cta-count {
+  background: rgba(255,255,255,0.12);
+  padding: 6px 8px;
+  border-radius: 18px;
+  font-size: 13px;
+  color: #fff;
+}
+
+/* =========================================
+   MOBILE HAMBURGER
+========================================= */
+.pnw-hamburger {
+  display: none;
+}
+
+@media (max-width: 880px) {
+  .desktop-only { display: none; }
+  .mobile-only  { display: inline-flex; }
+
+  .pnw-hamburger {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .pnw-hamburger span {
+    width: 16px;
+    height: 2px;
+    background: #eee;
+    border-radius: 2px;
+  }
+
+  .pnw-cta {
+    display: none;  /* hide CTA on mobile */
+  }
+}
